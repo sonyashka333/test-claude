@@ -1,4 +1,3 @@
-.github/workflows/
 name: Build unsigned IPA
 
 on:
