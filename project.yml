@@ -1,0 +1,57 @@
+# XcodeGen spec | generates KeyFlow.xcodeproj | `xcodegen generate`
+name: KeyFlow
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  KeyFlow:
+    type: application
+    platform: iOS
+    sources: [App, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.keyflow
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: KeyFlow
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        AppGroupID: group.com.example.keyflow
+    entitlements:
+      path: App/KeyFlow.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.example.keyflow]
+    dependencies:
+      - target: KeyFlowKeyboard
+  KeyFlowKeyboard:
+    type: app-extension
+    platform: iOS
+    sources: [Keyboard, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.keyflow.keyboard
+    info:
+      path: Keyboard/Info.plist
+      properties:
+        CFBundleDisplayName: KeyFlow
+        AppGroupID: group.com.example.keyflow
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.keyboard-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController
+          NSExtensionAttributes:
+            IsASCIICapable: false
+            PrefersRightToLeft: false
+            PrimaryLanguage: mul
+            RequestsOpenAccess: true
+    entitlements:
+      path: Keyboard/KeyFlowKeyboard.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.example.keyflow]
